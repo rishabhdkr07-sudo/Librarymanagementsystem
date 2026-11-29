@@ -1,35 +1,35 @@
 
+/* ==============================
+   GLOBAL SETTINGS
+================================ */
+
 * {
     box-sizing: border-box;
 }
+
 :root {
-    --bg: #fffbea;
-    --purple: #d6a900;
-    --purple-light: #fff4c2;
-}
-:root {
-    --ink: #20243a;
-    --muted: #85899b;
-    --line: #ececf2;
-    --bg: #191a1c;
+    --ink: #f5f5f5;
+    --muted: #a1a1aa;
+    --line: #303030;
+    --bg: #090909;
 
-    --purple: #6658d3;
-    --purple-light: #f0efff;
+    --purple: #facc15;
+    --purple-light: #302a0b;
 
-    --green: #239b72;
-    --green-light: #e8f7f0;
+    --green: #34d399;
+    --green-light: #102b21;
 
-    --blue: #397fc8;
-    --blue-light: #eaf3fc;
+    --blue: #60a5fa;
+    --blue-light: #14263d;
 
-    --orange: #d88b36;
-    --orange-light: #fff3e5;
+    --orange: #fb923c;
+    --orange-light: #352010;
 
-    --shadow: 0 8px 30px rgba(35, 37, 65, .045);
+    --shadow: 0 8px 30px rgba(0, 0, 0, .3);
 }
 
 /* ==============================
-   GLOBAL STYLES
+   BODY
 ================================ */
 
 body {
@@ -62,7 +62,7 @@ button {
     position: fixed;
     inset: 0 auto 0 0;
     width: 246px;
-    background: #fff;
+    background: #111111;
     border-right: 1px solid var(--line);
     padding: 29px 18px 20px;
     display: flex;
@@ -86,7 +86,7 @@ button {
     height: 39px;
     border-radius: 12px;
     background: var(--purple);
-    color: white;
+    color: #111111;
     display: grid;
     place-items: center;
     font: 800 21px Manrope;
@@ -98,7 +98,7 @@ button {
 
 .brand small {
     display: block;
-    color: #a0a2af;
+    color: #999999;
     font: 700 8px "DM Sans";
     letter-spacing: 1.7px;
     margin-top: 3px;
@@ -109,7 +109,7 @@ button {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.45px;
-    color: #a0a2b0;
+    color: #999999;
 }
 
 .nav-label {
@@ -127,7 +127,7 @@ button {
     text-align: left;
     padding: 12px 13px;
     border-radius: 9px;
-    color: #777c90;
+    color: #b0b0b0;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -136,7 +136,7 @@ button {
 }
 
 .nav-link:hover {
-    background: #f7f6ff;
+    background: #25210e;
     color: var(--purple);
 }
 
@@ -169,7 +169,7 @@ button {
     height: 8px;
     background: #29b783;
     border-radius: 50%;
-    box-shadow: 0 0 0 4px #e8f7f0;
+    box-shadow: 0 0 0 4px #18382c;
 }
 
 .storage-card strong,
@@ -189,7 +189,7 @@ button {
 
 .sidebar-note {
     font-size: 10px;
-    color: #a1a4b1;
+    color: #999999;
     line-height: 1.8;
     padding: 12px 10px 0;
 }
@@ -219,17 +219,17 @@ button {
 }
 
 .breadcrumb {
-    color: #9a9dad;
+    color: #a1a1aa;
     font-size: 12px;
 }
 
 .breadcrumb span {
     padding: 0 9px;
-    color: #c4c5ce;
+    color: #666666;
 }
 
 .breadcrumb strong {
-    color: #4b4f62;
+    color: #eeeeee;
     font-weight: 600;
 }
 
@@ -241,7 +241,7 @@ button {
 
 .today-chip {
     font-size: 11px;
-    color: #85899b;
+    color: #a1a1aa;
 }
 
 .avatar {
@@ -250,7 +250,7 @@ button {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: #eae8ff;
+    background: var(--purple-light);
     color: var(--purple);
     font-size: 11px;
     font-weight: 700;
@@ -260,6 +260,7 @@ button {
     display: none;
     border: 0;
     background: transparent;
+    color: var(--ink);
     font-size: 20px;
 }
 
@@ -314,23 +315,23 @@ button {
 
 .primary-btn {
     background: var(--purple);
-    color: white;
-    box-shadow: 0 5px 12px #6658d326;
+    color: #111111;
+    box-shadow: 0 5px 12px #facc1526;
 }
 
 .primary-btn:hover {
-    background: #5548c1;
+    background: #eab308;
     transform: translateY(-1px);
 }
 
 .secondary-btn {
-    background: #fff;
+    background: #202020;
     border: 1px solid var(--line);
-    color: #5e6275;
+    color: #eeeeee;
 }
 
 .secondary-btn:hover {
-    border-color: #c9c5f5;
+    border-color: var(--purple);
     color: var(--purple);
 }
 
@@ -347,7 +348,7 @@ button {
 
 .stat-card,
 .panel {
-    background: #fff;
+    background: #171717;
     border: 1px solid var(--line);
     border-radius: 12px;
     box-shadow: var(--shadow);
@@ -361,7 +362,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #777c90;
+    color: #c0c0c0;
     font-size: 11px;
     font-weight: 600;
 }
@@ -404,7 +405,7 @@ button {
 }
 
 .stat-card > small {
-    color: #a0a3b0;
+    color: #999999;
     font-size: 10px;
 }
 
@@ -471,7 +472,7 @@ table {
 th {
     font-size: 9px;
     letter-spacing: .8px;
-    color: #a1a4b1;
+    color: #999999;
     font-weight: 700;
     padding: 12px 10px;
     border-bottom: 1px solid var(--line);
@@ -479,9 +480,9 @@ th {
 
 td {
     font-size: 11px;
-    color: #606579;
+    color: #c0c0c0;
     padding: 13px 10px;
-    border-bottom: 1px solid #f1f1f5;
+    border-bottom: 1px solid #292929;
 }
 
 tbody tr:last-child td {
@@ -502,7 +503,7 @@ tbody tr:last-child td {
     width: 30px;
     height: 38px;
     border-radius: 4px;
-    background: #eeecff;
+    background: #302a0b;
     color: var(--purple);
     display: grid;
     place-items: center;
@@ -513,14 +514,14 @@ tbody tr:last-child td {
 .book-cell strong,
 .member-cell strong {
     display: block;
-    color: #34384d;
+    color: #eeeeee;
     font-size: 11px;
 }
 
 .book-cell small,
 .member-cell small {
     display: block;
-    color: #a0a3b0;
+    color: #999999;
     font-size: 9px;
     margin-top: 3px;
 }
@@ -552,8 +553,8 @@ tbody tr:last-child td {
 
 .status-unavailable,
 .status-overdue {
-    background: #fff0ee;
-    color: #cf645b;
+    background: #351b1b;
+    color: #f87171;
 }
 
 /* ==============================
@@ -572,7 +573,7 @@ tbody tr:last-child td {
     padding: 12px 2px;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #f1f1f5;
+    border-bottom: 1px solid #292929;
     text-align: left;
 }
 
@@ -591,17 +592,17 @@ tbody tr:last-child td {
 
 .quick-action strong {
     font-size: 11px;
-    color: #42465a;
+    color: #eeeeee;
 }
 
 .quick-action small {
     font-size: 9px;
-    color: #a0a3b0;
+    color: #999999;
     margin-top: 4px;
 }
 
 .quick-action b {
-    color: #a5a7b3;
+    color: #aaaaaa;
     font-weight: 400;
 }
 
@@ -629,12 +630,13 @@ tbody tr:last-child td {
     border-radius: 9px;
     padding: 12px;
     min-width: 0;
+    background: #1c1c1c;
 }
 
 .mini-book-cover {
     height: 70px;
     border-radius: 6px;
-    background: #f0efff;
+    background: #302a0b;
     display: grid;
     place-items: center;
     color: var(--purple);
@@ -645,6 +647,7 @@ tbody tr:last-child td {
 .mini-book strong {
     display: block;
     font-size: 10px;
+    color: #eeeeee;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -678,7 +681,8 @@ tbody tr:last-child td {
     padding: 0 11px;
     flex: 1;
     max-width: 380px;
-    color: #a3a5b1;
+    color: #999999;
+    background: #171717;
 }
 
 .search-box span {
@@ -691,11 +695,12 @@ tbody tr:last-child td {
     width: 100%;
     font-size: 11px;
     color: var(--ink);
+    background: transparent;
 }
 
 select,
 input {
-    color: #505469;
+    color: #eeeeee;
 }
 
 .toolbar select,
@@ -705,7 +710,8 @@ input {
 .field select {
     border: 1px solid var(--line);
     border-radius: 7px;
-    background: #fff;
+    background: #202020;
+    color: #eeeeee;
     padding: 9px 10px;
     font-size: 11px;
     outline: none;
@@ -716,8 +722,8 @@ input {
 .form-panel select:focus,
 .field input:focus,
 .field select:focus {
-    border-color: #a9a2ee;
-    box-shadow: 0 0 0 3px #6658d315;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #facc1515;
 }
 
 /* ==============================
@@ -725,10 +731,10 @@ input {
 ================================ */
 
 .table-footer {
-    border-top: 1px solid #f1f1f5;
+    border-top: 1px solid #292929;
     padding-top: 12px;
     margin-top: 5px;
-    color: #a0a3b0;
+    color: #999999;
     font-size: 10px;
 }
 
@@ -742,13 +748,13 @@ input {
 }
 
 .action-btn.danger {
-    color: #cf645b;
+    color: #f87171;
 }
 
 .empty-state {
     text-align: center;
     padding: 30px 10px;
-    color: #a0a3b0;
+    color: #999999;
     font-size: 11px;
 }
 
@@ -771,12 +777,12 @@ input {
 .field label {
     font-size: 10px;
     font-weight: 700;
-    color: #686d80;
+    color: #c0c0c0;
     margin-top: 5px;
 }
 
 .form-panel label span {
-    color: #d96a62;
+    color: #f87171;
 }
 
 .form-panel input,
@@ -823,16 +829,18 @@ input {
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 12px;
+    background: #1c1c1c;
 }
 
 .loan-item strong {
     display: block;
     font-size: 11px;
+    color: #eeeeee;
 }
 
 .loan-item small {
     display: block;
-    color: #999dad;
+    color: #999999;
     font-size: 9px;
     margin-top: 4px;
 }
@@ -862,7 +870,7 @@ input {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: #17182c70;
+    background: #000000bb;
     display: grid;
     place-items: center;
     padding: 20px;
@@ -877,10 +885,12 @@ input {
     width: min(100%, 510px);
     max-height: 90vh;
     overflow: auto;
-    background: #fff;
+    background: #171717;
+    color: var(--ink);
+    border: 1px solid var(--line);
     border-radius: 14px;
     padding: 23px;
-    box-shadow: 0 20px 70px #11132b30;
+    box-shadow: 0 20px 70px #00000070;
 }
 
 .modal-heading {
@@ -897,12 +907,12 @@ input {
 
 .close-btn {
     border: 0;
-    background: #f4f4f8;
+    background: #303030;
     border-radius: 7px;
     width: 30px;
     height: 30px;
     font-size: 20px;
-    color: #777;
+    color: #eeeeee;
 }
 
 .modal-fields {
@@ -948,12 +958,12 @@ input {
     position: fixed;
     right: 25px;
     bottom: 24px;
-    background: #25283c;
+    background: #252525;
     color: #fff;
     padding: 12px 16px;
     border-radius: 8px;
     font-size: 11px;
-    box-shadow: 0 8px 25px #1112;
+    box-shadow: 0 8px 25px #00000055;
     opacity: 0;
     transform: translateY(10px);
     transition: .25s;
@@ -974,8 +984,6 @@ input {
    RESPONSIVE DESIGN
 ================================ */
 
-/* Tablets and smaller laptops */
-
 @media (max-width: 1100px) {
 
     .main-content {
@@ -991,14 +999,16 @@ input {
     }
 }
 
-/* Mobile devices */
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
 
 @media (max-width: 760px) {
 
     .sidebar {
         transform: translateX(-100%);
         transition: .25s;
-        box-shadow: 10px 0 30px #15152a12;
+        box-shadow: 10px 0 30px #00000040;
     }
 
     .sidebar.open {
@@ -1091,7 +1101,9 @@ input {
     }
 }
 
-/* Small mobile devices */
+/* ==============================
+   SMALL MOBILE DEVICES
+================================ */
 
 @media (max-width: 420px) {
 
