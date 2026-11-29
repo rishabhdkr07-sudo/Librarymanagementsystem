@@ -2,7 +2,11 @@
 * {
     box-sizing: border-box;
 }
-
+:root {
+    --bg: #fffbea;
+    --purple: #d6a900;
+    --purple-light: #fff4c2;
+}
 :root {
     --ink: #20243a;
     --muted: #85899b;
