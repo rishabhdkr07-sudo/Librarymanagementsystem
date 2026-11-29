@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple Library Management System built with HTML, CSS, JavaScript and localStorage.">
+  <title>LibraDesk | Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="LibraDesk home">
+        <span class="brand-mark">L</span>
+        <span>Libra<span class="brand-light">Desk</span><small>LIBRARY MANAGER</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-link" data-view="books"><span class="nav-icon">▤</span> Books</button>
+        <button class="nav-link" data-view="members"><span class="nav-icon">♙</span> Members</button>
+        <button class="nav-link" data-view="issued"><span class="nav-icon">↗</span> Issue &amp; Return</button>
+        <button class="nav-link" data-view="history"><span class="nav-icon">◷</span> Transactions</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <span class="storage-dot"></span>
+          <div><strong>Local database</strong><small>Saved in this browser</small></div>
+        </div>
+        <p class="sidebar-note">LibraDesk <span id="app-version">1.0</span><br>Library Management System</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-name">Dashboard</strong></div>
+        <div class="topbar-right"><span class="today-chip" id="today-label"></span><span class="avatar">LD</span></div>
+      </header>
+
+      <section class="page-view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Library dashboard</h1><p class="subheading">A clear view of your library, all in one place.</p></div>
+          <button class="primary-btn" id="dashboard-add-book">＋ Add new book</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total books</span><span class="stat-icon purple">▤</span></div><strong id="stat-books">0</strong><small>Book titles in your library</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Available copies</span><span class="stat-icon green">✓</span></div><strong id="stat-available">0</strong><small>Ready to be issued</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active members</span><span class="stat-icon blue">♙</span></div><strong id="stat-members">0</strong><small>Registered library members</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Books issued</span><span class="stat-icon orange">↗</span></div><strong id="stat-issued">0</strong><small>Currently with members</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest issue and return activity</p></div><button class="text-btn" data-go="history">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>ACTIVITY</th><th>DATE</th></tr></thead><tbody id="recent-transactions"></tbody></table></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p>Common library tasks</p></div></div>
+            <button class="quick-action" data-action="book"><span class="quick-icon purple">＋</span><span><strong>Add a book</strong><small>Add a title to the catalogue</small></span><b>→</b></button>
+            <button class="quick-action" data-action="member"><span class="quick-icon blue">♙</span><span><strong>Register member</strong><small>Create a member record</small></span><b>→</b></button>
+            <button class="quick-action" data-action="issue"><span class="quick-icon green">↗</span><span><strong>Issue a book</strong><small>Record a new book issue</small></span><b>→</b></button>
+          </section>
+        </div>
+        <section class="panel inventory-panel">
+          <div class="panel-heading"><div><h2>Recently added books</h2><p>The newest titles in your catalogue</p></div><button class="text-btn" data-go="books">Browse catalogue →</button></div>
+          <div class="book-strip" id="recent-books"></div>
+        </section>
+      </section>
+
+      <section class="page-view" id="view-books">
+        <div class="page-heading"><div><p class="eyebrow">CATALOGUE</p><h1>Books</h1><p class="subheading">Add, update, search and manage your book collection.</p></div><button class="primary-btn" id="add-book-btn">＋ Add new book</button></div>
+        <section class="panel">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="book-search" type="search" placeholder="Search by title, author, ISBN..." aria-label="Search books"></div><select id="book-filter" aria-label="Filter books"><option value="all">All books</option><option value="available">Available</option><option value="unavailable">Out of stock</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>ISBN</th><th>CATEGORY</th><th>QUANTITY</th><th>AVAILABLE</th><th>ACTIONS</th></tr></thead><tbody id="books-table"></tbody></table></div>
+          <div class="table-footer" id="books-count"></div>
+        </section>
+      </section>
+
+      <section class="page-view" id="view-members">
+        <div class="page-heading"><div><p class="eyebrow">PEOPLE</p><h1>Members</h1><p class="subheading">Manage the people registered with your library.</p></div><button class="primary-btn" id="add-member-btn">＋ Add member</button></div>
+        <section class="panel">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="member-search" type="search" placeholder="Search name, email or member ID..." aria-label="Search members"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>MEMBER ID</th><th>EMAIL</th><th>PHONE</th><th>BOOKS WITH MEMBER</th><th>ACTIONS</th></tr></thead><tbody id="members-table"></tbody></table></div>
+          <div class="table-footer" id="members-count"></div>
+        </section>
+      </section>
+
+      <section class="page-view" id="view-issued">
+        <div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue &amp; return</h1><p class="subheading">Issue books to members and record returned copies.</p></div></div>
+        <div class="issue-layout">
+          <section class="panel form-panel"><div class="panel-heading"><div><h2>Issue a book</h2><p>Choose an available book and a registered member.</p></div></div>
+            <form id="issue-form">
+              <label for="issue-book">Book <span>*</span></label><select id="issue-book" required><option value="">Select an available book</option></select>
+              <label for="issue-member">Member <span>*</span></label><select id="issue-member" required><option value="">Select a member</option></select>
+              <div class="form-row"><div><label for="issue-date">Issue date <span>*</span></label><input type="date" id="issue-date" required></div><div><label for="due-date">Due date <span>*</span></label><input type="date" id="due-date" required></div></div>
+              <button class="primary-btn full-btn" type="submit">Confirm issue</button>
+            </form>
+          </section>
+          <section class="panel"><div class="panel-heading"><div><h2>Currently issued</h2><p>Books that have not yet been returned</p></div><span class="count-pill" id="active-loan-count">0 active</span></div>
+            <div class="loan-list" id="active-loans"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" id="view-history">
+        <div class="page-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h1>Transactions</h1><p class="subheading">A record of every book issue and return.</p></div><button class="secondary-btn" id="export-btn">↓ Export CSV</button></div>
+        <section class="panel">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="history-search" type="search" placeholder="Search book or member..." aria-label="Search transactions"></div><select id="history-filter" aria-label="Filter transactions"><option value="all">All activity</option><option value="issued">Issued</option><option value="returned">Returned</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>ACTIVITY</th><th>ISSUE DATE</th><th>DUE / RETURN DATE</th></tr></thead><tbody id="history-table"></tbody></table></div>
+          <div class="table-footer" id="history-count"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow" id="modal-eyebrow">LIBRARY RECORD</p><h2 id="modal-title">Add book</h2></div><button class="close-btn" id="modal-close" aria-label="Close dialog">×</button></div>
+      <form id="record-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="modal-cancel">Cancel</button><button type="submit" class="primary-btn" id="modal-submit">Save record</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
